@@ -49,9 +49,9 @@ invariants. Add a line here when an area gets its rules file; nothing else about
   `.claude/rules/dependencies.md`; the `dependency-updates` skill.
 - **The documentation system** (what goes where, the ratchet) — `.claude/rules/docs.md`; the
   `docs-sync` skill.
-- **The public API** (`Loxodrome`; not built yet, §4 decides) — `.claude/rules/api.md`.
-- **The NIF** (`Loxodrome.Native`, the crate in `native/loxodrome`; a skeleton) —
-  `.claude/rules/native.md`.
+- **The public API** (`Loxodrome`, `Loxodrome.CoordinateSystem`, `Loxodrome.Error`) —
+  `.claude/rules/api.md`.
+- **The NIF** (`Loxodrome.Native`, the crate in `native/loxodrome`) — `.claude/rules/native.md`.
 
 ## Approach & architecture
 

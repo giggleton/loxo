@@ -4,7 +4,15 @@ Map projection for Elixir: points carried from one coordinate system to another,
 [`proj4rs`](https://crates.io/crates/proj4rs) crate in a precompiled native library, so there is
 no PROJ, GDAL or C toolchain to install.
 
-Nothing is built yet beyond the native library's skeleton; `notes/design-log.md` records the plan.
+```elixir
+Loxodrome.project([{-79.0, 35.5}, {120.0, 35.0}], from: 4326, to: "+proj=ortho +lon_0=-80")
+#=> {:ok, [{90724.78519077871, 3683167.978542877}, nil]}
+```
+
+A coordinate system is an EPSG code or a proj string. A point is `{x, y}`, longitude first in
+degrees for a longitude-and-latitude system; one that does not project, such as one beyond an
+orthographic projection's horizon, comes back `nil`. A system whose datum shift needs a grid file,
+such as NAD27's, is refused for now.
 
 ## Installation
 

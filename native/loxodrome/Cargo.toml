@@ -15,6 +15,11 @@ crate-type = ["cdylib"]
 [dependencies]
 # Kept on the same minor as the Hex package `rustler` in mix.exs.
 rustler = "0.38.0"
+# Projection, PROJ's proj.4 strings and its projections ported to Rust, with the EPSG table it reads
+# codes from.
+proj4rs = { version = "0.3.1", features = ["crs-definitions"] }
+# The EPSG table, as proj.4 strings only.
+crs-definitions = { version = "0.6.0", default-features = false, features = ["proj4"] }
 
 [profile.release]
 lto = true

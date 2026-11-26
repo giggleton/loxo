@@ -9,6 +9,8 @@ accepted = [
     "Zlib",
     "0BSD",
     "Unicode-3.0",
+    # crs-definitions, the EPSG table (Steve, 2026-11-26).
+    "CC0-1.0",
 ]
 # Only what is compiled into a release build, for the targets the release workflow builds.
 ignore-build-dependencies = true

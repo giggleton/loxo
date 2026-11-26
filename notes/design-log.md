@@ -26,8 +26,8 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
 
 ## 3. Module map
 
-`Loxodrome`, the API and root boundary (not built yet); `Loxodrome.Native`, the NIF's stubs, not
-API. `mix boundary.spec` prints the graph.
+`Loxodrome`, the API and root boundary, with its structs `Loxodrome.CoordinateSystem` and
+`Loxodrome.Error`; `Loxodrome.Native`, the NIF's stubs, not API. `mix boundary.spec` prints the graph.
 
 ## 4. Key design decisions (the "why", so we don't relitigate)
 
@@ -59,6 +59,20 @@ API. `mix boundary.spec` prints the graph.
   gig_datasets*, with no hooks, rules or skills. *Rejected: muex over the Elixir side, with
   `cargo-mutants` once Rust logic of our own arrives*, and both from the start.
 
+- **Points go in as a list of `{x, y}` pairs and come back in order, a point that does not
+  project `nil` in its place; only a system it cannot read makes the call an error (Steve,
+  2026-11-26: "A").** `project(points, from:, to:)`, each system an EPSG code, a proj string or a
+  `Loxodrome.CoordinateSystem` read once by `coordinate_system/1`; `{:ok, points}` or `{:error,
+  {kind, definition, detail}}`, `kind` `:unknown_epsg_code`, `:needs_datum_grid` (NAD27's, until
+  a shift table) or `:invalid_definition`; `project!/2` and `coordinate_system!/1` raise
+  `Loxodrome.Error`. A caller drawing a map projects whole columns with points past a
+  projection's edge, as R gives `NA`. The options are NimbleOptions', the root listing it (Steve
+  approved the widening). The EPSG table's crate, `crs-definitions`, is CC0-1.0, which
+  `about.toml` now accepts (Steve: "A"). *Rejected: stopping at the first point that does not
+  project*, which fails every map reaching past its projection's edge. *Rejected: validating the
+  options by hand*, against the convention, to avoid the widening. *Rejected: proj strings only*,
+  without the EPSG table.
+
 ## 5. Testing approach
 
 Expected values come from outside tools, never from loxodrome's own output: PROJ 9.8.1 through
@@ -70,9 +84,14 @@ Docker command in its header.
 One line per milestone, newest first: the date, the commit's subject as its title (so
 `git log --grep` finds it), and the §4 entries it settled. The commit message tells the story.
 
+- 2026-11-26 — Start Loxodrome: a NIF skeleton built from source, Pica's harness, and the
+  decisions so far (`d296007`); §4: every entry but "Points go in as a list"
+
 ## 7. Deferred / open questions
 
 Open, before the first feature: the datum policy (a small table of shifts for common datums,
 exact inside each one's area, or accept the gap; proj4rs has none, and PROJ picks a grid by area
 of use); missing projections (Natural Earth, Winkel Tripel, Eckert, Goode, Bonne: contribute
-upstream, write the few, or leave them); the projecting API's shape. CI on macOS, as Pica's.
+upstream, write the few, or leave them). Measured with the first feature: British National Grid
+sits 3.4 mm from PROJ's (PROJ picks OSGB36's transformation by area of use, proj4rs applies the
+EPSG table's one towgs84), a departure the datum policy must settle. CI on macOS, as Pica's.

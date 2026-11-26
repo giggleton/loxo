@@ -36,4 +36,32 @@ defmodule Loxodrome.Native do
   # The Rust crate's version, so a test can show that the NIF loaded.
   @spec crate_version() :: String.t()
   def crate_version, do: :erlang.nif_error(:nif_not_loaded)
+
+  # A coordinate system read once, as a resource: `{:ok, resource}`, or `{:error, {kind,
+  # message}}`, `kind` `:unknown_epsg_code`, `:needs_datum_grid` or `:invalid_definition` and
+  # `message` proj4rs' own words.
+
+  @doc false
+  # The coordinate system an EPSG code names, from the EPSG table proj4rs carries.
+  @spec coordinate_system_from_epsg(non_neg_integer()) ::
+          {:ok, reference()} | {:error, {atom(), String.t()}}
+  def coordinate_system_from_epsg(_code), do: :erlang.nif_error(:nif_not_loaded)
+
+  @doc false
+  # The coordinate system a proj string defines.
+  @spec coordinate_system_from_proj_string(String.t()) ::
+          {:ok, reference()} | {:error, {atom(), String.t()}}
+  def coordinate_system_from_proj_string(_definition), do: :erlang.nif_error(:nif_not_loaded)
+
+  @doc false
+  # Each point, a pair of floats, carried from one system to the other, `nil` where it does not
+  # project; on the calling scheduler, for short batches.
+  @spec project(reference(), reference(), [{float(), float()}]) :: [{float(), float()} | nil]
+  def project(_from, _to, _points), do: :erlang.nif_error(:nif_not_loaded)
+
+  @doc false
+  # `project/3` on a dirty scheduler, for long batches.
+  @spec project_dirty(reference(), reference(), [{float(), float()}]) ::
+          [{float(), float()} | nil]
+  def project_dirty(_from, _to, _points), do: :erlang.nif_error(:nif_not_loaded)
 end
