@@ -1,0 +1,78 @@
+# loxodrome — Design Notes
+
+The design overview, the decision log and an index of milestones. CLAUDE.md says what applies to
+every session; the area files under `.claude/rules/` give each area's invariants and the modules'
+documentation how it works; this file says **why** — what was decided and what was rejected — and
+indexes what shipped when, each commit's message telling its story. It is reference: read an
+entry by name, never the whole file. The `docs-sync` skill routes changes here;
+`.claude/rules/docs.md` is the shape.
+
+## 1. What we're building
+
+Map projection for Elixir, with nothing to install: points carried between coordinate systems,
+named by EPSG code or proj string, through the `proj4rs` crate in a precompiled Rustler NIF. Then,
+each as a consumer needs it: the few datum shifts proj4rs lacks, and a polygon's centroid through
+the `geo` crate. Giggly, its first consumer, draws maps with it (`coord_sf`'s `crs:`); loxodrome
+never depends on Giggly. The plan it was started from is Giggly's maps plan,
+`~/.claude/plans/giggly-maps.md`, part 4.
+
+## 2. Architecture & principles
+
+- The computing is Rust's, through proj4rs and geo; the Elixir side validates, batches and names
+  errors. Nothing projects in Elixir.
+- The API speaks coordinates, coordinate systems and geometries, never plotting.
+- Pure: no config, clock, process or IO in `lib/` (`CorePurity`); the NIF holds no state between
+  calls but what its resources own.
+
+## 3. Module map
+
+`Loxodrome`, the API and root boundary (not built yet); `Loxodrome.Native`, the NIF's stubs, not
+API. `mix boundary.spec` prints the graph.
+
+## 4. Key design decisions (the "why", so we don't relitigate)
+
+- **Projection goes through a Rust NIF of our own over `proj4rs`, built and shipped as Pica is,
+  in a repository of its own that never depends on Giggly (Steve, 2026-11-25, Giggly's maps
+  plan).** Measured against R's PROJ 9.8.1: 19 cases over 12 projections, about 11,000 points,
+  largest gap 6e-9 m forward, 2e-11 degrees back; a million points in 25 to 330 ms; a binary with
+  the EPSG table under 2 MB. *Rejected: projection formulas written in Elixir* (library before
+  hand-rolling). *Rejected: the Hex bindings to PROJ or GDAL* (`reproject`, `proj`, `proj_nif`,
+  `ex_gdal`), each needing the C library installed and none precompiled. *Rejected: a Rust NIF
+  over the real PROJ*, a C++ build and `proj.db` shipped beside it. *Rejected: WebAssembly
+  through `wasmex`*, a GenServer and bytes through memory, itself a precompiled NIF. *Rejected:
+  d3-geo in an embedded JavaScript engine*, which treats the Earth as a sphere. *Rejected:
+  Pythonx with pyproj*, which downloads Python on first use.
+
+- **The name is `loxodrome`, and it holds projection, EPSG lookup, the datum shift table and the
+  centroid, each built when a consumer needs it, behind a seam others could use (Steve,
+  2026-11-26: "I like loxodrome nice one"; "You don't need to build it as a general geometry
+  package, but I do think it helps to think about it that way to the extent it helps you define a
+  good seam").** So its API speaks coordinates, coordinate systems and geometries, never plotting,
+  a core on plain coordinate lists. *Rejected: `proj4rs` as the name*, which undersells the shift
+  table and centroid; *`carto`*, a mapping company's brand. *Rejected: projection and EPSG lookup
+  alone*, the shift table and centroid kept in Giggly.
+
+- **Its harness is Pica's, copied from Pica's cut-down copies, and it takes no mutation testing
+  (Steve, 2026-11-26: "A", "C").** CLAUDE.md, area rules, the quality gate with `cargo fmt`,
+  `clippy -D warnings` and `cargo test`, the commit and waiver gates, four skills, CI with the
+  precompiled release build, RELEASE.md. *Rejected: the light shape of gig_typst and
+  gig_datasets*, with no hooks, rules or skills. *Rejected: muex over the Elixir side, with
+  `cargo-mutants` once Rust logic of our own arrives*, and both from the start.
+
+## 5. Testing approach
+
+Expected values come from outside tools, never from loxodrome's own output: PROJ 9.8.1 through
+R's sf in Giggly's Docker image `giggly-r:ggplot2-4.0.3-sf`, each generator script with its
+Docker command in its header.
+
+## 6. Milestone log
+
+One line per milestone, newest first: the date, the commit's subject as its title (so
+`git log --grep` finds it), and the §4 entries it settled. The commit message tells the story.
+
+## 7. Deferred / open questions
+
+Open, before the first feature: the datum policy (a small table of shifts for common datums,
+exact inside each one's area, or accept the gap; proj4rs has none, and PROJ picks a grid by area
+of use); missing projections (Natural Earth, Winkel Tripel, Eckert, Goode, Bonne: contribute
+upstream, write the few, or leave them); the projecting API's shape. CI on macOS, as Pica's.
