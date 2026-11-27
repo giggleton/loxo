@@ -4,7 +4,7 @@
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
 #     giggly-r:ggplot2-4.0.3-sf Rscript test/support/ground_truth/project.R
 #
-# Each case is a pair of coordinate systems, as loxodrome is given them, and the points carried
+# Each case is a pair of coordinate systems, as loxo is given them, and the points carried
 # from one to the other by sf_project(), longitude before latitude; a point PROJ cannot project
 # comes back infinite (keep = TRUE), written nil. Every double is written in 17 digits, which read
 # back exactly.

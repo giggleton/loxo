@@ -1,6 +1,6 @@
-defmodule LoxodromeTest.TestEnv do
+defmodule LoxoTest.TestEnv do
   @moduledoc """
-  Overriding `:loxodrome` application config for the rest of one test, and putting it back.
+  Overriding `:loxo` application config for the rest of one test, and putting it back.
 
   Application env is one table for the whole VM, outside any database sandbox, so a test that
   changes it owes the suite two things. It must put the old value back, and that is easy to get
@@ -19,11 +19,11 @@ defmodule LoxodromeTest.TestEnv do
   Plain functions over `ExUnit.Callbacks.on_exit/1`, so they work from any case template, in a `test`
   body or a `setup` block:
 
-      alias LoxodromeTest.TestEnv
+      alias LoxoTest.TestEnv
 
       setup do
         TestEnv.put_app_env(:feature_enabled, true)
-        TestEnv.merge_app_env(Loxodrome.SomeClient, base_url: "http://localhost:4040")
+        TestEnv.merge_app_env(Loxo.SomeClient, base_url: "http://localhost:4040")
         :ok
       end
 
@@ -32,12 +32,12 @@ defmodule LoxodromeTest.TestEnv do
   """
 
   # Test support, compiled only in the test environment: its own top-level boundary, named outside
-  # `Loxodrome` so that nothing in the library gains ExUnit.
+  # `Loxo` so that nothing in the library gains ExUnit.
   use Boundary, deps: [ExUnit]
 
   import ExUnit.Callbacks, only: [on_exit: 1]
 
-  @app :loxodrome
+  @app :loxo
 
   @doc """
   Sets `key` to `value` for the rest of the test, restoring the previous value — or deleting the key,
@@ -53,7 +53,7 @@ defmodule LoxodromeTest.TestEnv do
   Merges `overrides` into the keyword list at `key` for the rest of the test, restoring the whole
   entry when the test exits.
 
-  For a module-keyed entry (`config :loxodrome, Loxodrome.SomeClient, …`) where a test changes
+  For a module-keyed entry (`config :loxo, Loxo.SomeClient, …`) where a test changes
   one option — a client's `base_url` — and the rest must survive. An unset entry merges into `[]`.
   """
   @spec merge_app_env(atom(), keyword()) :: :ok

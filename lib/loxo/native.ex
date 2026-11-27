@@ -1,10 +1,10 @@
-defmodule Loxodrome.Native do
+defmodule Loxo.Native do
   @moduledoc false
 
-  # The NIF stubs for the Rust crate in `native/loxodrome`. `RustlerPrecompiled` downloads a prebuilt
+  # The NIF stubs for the Rust crate in `native/loxo`. `RustlerPrecompiled` downloads a prebuilt
   # binary for the platform from the GitHub release named by the version and checks it against
-  # `checksum-Elixir.Loxodrome.Native.exs`; it builds from source instead when the version is a `-dev`
-  # pre-release or `LOXODROME_BUILD` is `1` or `true`, which needs Rust and the optional `rustler`
+  # `checksum-Elixir.Loxo.Native.exs`; it builds from source instead when the version is a `-dev`
+  # pre-release or `LOXO_BUILD` is `1` or `true`, which needs Rust and the optional `rustler`
   # dependency. Each stub raises until the library is loaded, which replaces it with the NIF.
   #
   # A source build compiles the crate in release mode and copies the library to `priv/native/`,
@@ -25,10 +25,10 @@ defmodule Loxodrome.Native do
   version = Mix.Project.config()[:version]
 
   use RustlerPrecompiled,
-    otp_app: :loxodrome,
-    crate: "loxodrome",
-    base_url: "https://github.com/giggleton/loxodrome/releases/download/v#{version}",
-    force_build: System.get_env("LOXODROME_BUILD") in ["1", "true"],
+    otp_app: :loxo,
+    crate: "loxo",
+    base_url: "https://github.com/giggleton/loxo/releases/download/v#{version}",
+    force_build: System.get_env("LOXO_BUILD") in ["1", "true"],
     version: version,
     nif_versions: ["2.15"]
 

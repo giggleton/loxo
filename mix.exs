@@ -1,13 +1,13 @@
-defmodule Loxodrome.MixProject do
+defmodule Loxo.MixProject do
   use Mix.Project
 
   @version "0.1.0-dev"
-  @source_url "https://github.com/giggleton/loxodrome"
-  @crate_manifest "native/loxodrome/Cargo.toml"
+  @source_url "https://github.com/giggleton/loxo"
+  @crate_manifest "native/loxo/Cargo.toml"
 
   def project do
     [
-      app: :loxodrome,
+      app: :loxo,
       version: @version,
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
@@ -91,12 +91,12 @@ defmodule Loxodrome.MixProject do
       links: %{"GitHub" => @source_url},
       files: [
         "lib",
-        "native/loxodrome/src",
-        "native/loxodrome/Cargo.toml",
-        "native/loxodrome/Cargo.lock",
-        "native/loxodrome/.cargo",
+        "native/loxo/src",
+        "native/loxo/Cargo.toml",
+        "native/loxo/Cargo.lock",
+        "native/loxo/.cargo",
         # Written at release from the published builds (RELEASE.md), so absent until the first.
-        "checksum-Elixir.Loxodrome.Native.exs",
+        "checksum-Elixir.Loxo.Native.exs",
         "mix.exs",
         "README.md",
         "LICENSE",
@@ -107,7 +107,7 @@ defmodule Loxodrome.MixProject do
 
   defp docs do
     [
-      main: "Loxodrome",
+      main: "Loxo",
       source_ref: "v#{@version}",
       extras: [
         "README.md",

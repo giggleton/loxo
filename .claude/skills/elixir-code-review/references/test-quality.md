@@ -15,7 +15,7 @@ check is the judgment calls a linter can't make.
 
 The suite is deliberately tiered: **exhaustive at the pure core, thin smoke above it.**
 
-- A pure-core rule gets its matrix of cases in the core test file (`test/loxodrome/`),
+- A pure-core rule gets its matrix of cases in the core test file (`test/loxo/`),
   driven through the public functions of the module that owns it, API or not.
 - A process layer tests only what the *process* adds: seed threading, broadcasts,
   clock/timeout behavior, crash recovery. One integration case per wiring concern, each with
@@ -41,7 +41,7 @@ The question for every assertion: *would this still pass after a harmless refact
   must be labeled `Golden:` and carry a comment naming what legitimately moves it (a ruleset
   change, a fixture refresh) and, ideally, the mutant it kills. An unlabeled magic number in an
   assertion is a finding. An expected font value (a metric, a glyph box, a shaped advance, a
-  width R measures) comes from an outside tool — fontTools, `hb-shape`, R — never from Loxodrome's
+  width R measures) comes from an outside tool — fontTools, `hb-shape`, R — never from Loxo's
   own output and never worked out by hand: the generator script under
   `test/support/ground_truth/` names its Docker command in its header, its output lives under
   `test/fixtures/`, and the label names the tool's and the font's versions.

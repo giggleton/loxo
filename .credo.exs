@@ -226,7 +226,7 @@
             #
             # Zip and map in one pass (`Enum.zip_with/2,3`), everywhere credo reads, as credo's own
             # `MapJoin` is scoped.
-            {LoxodromeCredo.Check.ZipMap, []},
+            {LoxoCredo.Check.ZipMap, []},
 
             #
             ## Formerly-disabled "controversial and experimental" checks, each enabled deliberately.

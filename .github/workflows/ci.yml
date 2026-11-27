@@ -36,7 +36,7 @@ jobs:
       - name: Cache the crate's build
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: native/loxodrome
+          workspaces: native/loxo
 
       - name: Cache deps and build
         uses: actions/cache@v5

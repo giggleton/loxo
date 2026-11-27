@@ -1,8 +1,8 @@
-defmodule Loxodrome.CoordinateSystem do
+defmodule Loxo.CoordinateSystem do
   @moduledoc """
   A coordinate system read once, so a caller projecting many batches between the same systems
-  reads each only once: `Loxodrome.coordinate_system/1` makes one from an EPSG code or a proj
-  string, and `Loxodrome.project/2` takes one wherever it takes a code or a string.
+  reads each only once: `Loxo.coordinate_system/1` makes one from an EPSG code or a proj
+  string, and `Loxo.project/2` takes one wherever it takes a code or a string.
 
   `definition` is what it was read from, and `longitude_latitude` whether its positions are
   longitude and latitude, in degrees, as WGS 84's `4326` and NAD83's `4269` are, rather than a

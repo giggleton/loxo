@@ -1,4 +1,4 @@
-defmodule LoxodromeCredo.Check.ZipMap do
+defmodule LoxoCredo.Check.ZipMap do
   use Credo.Check,
     base_priority: :high,
     category: :refactor,

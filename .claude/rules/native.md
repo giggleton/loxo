@@ -1,10 +1,10 @@
 ---
 paths:
-  - "lib/loxodrome/native.ex"
-  - "native/loxodrome/src/**"
+  - "lib/loxo/native.ex"
+  - "native/loxo/src/**"
 ---
 
-# The NIF (`Loxodrome.Native`, `native/loxodrome`)
+# The NIF (`Loxo.Native`, `native/loxo`)
 
 ## Rules
 
@@ -14,9 +14,9 @@ paths:
 - **Projection is computed in Rust, through proj4rs, never in Elixir.** The Elixir side wraps,
   validates options, batches points and names errors; no projection formula is written by hand
   (Giggly's maps plan, §4 decision 1).
-- **Each stub in `Loxodrome.Native` matches a NIF in `native/loxodrome/src` by name and arity**,
+- **Each stub in `Loxo.Native` matches a NIF in `native/loxo/src` by name and arity**,
   and raises `:nif_not_loaded` until the library replaces it; the stubs are not API, and the
-  public functions over them live in `Loxodrome`.
+  public functions over them live in `Loxo`.
 - **A coordinate system is read once into a resource** (`CoordinateSystem`, holding proj4rs'
   `Proj`), so a caller projecting many batches between the same systems reads each once; reading
   refuses what proj4rs cannot read, by kind: no such EPSG code, a datum shift needing a grid file,

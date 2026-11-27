@@ -20,11 +20,11 @@ erl_crash.dump
 *.ez
 
 # Ignore package tarball (built via "mix hex.build").
-loxodrome-*.tar
+loxo-*.tar
 
 
 # Rust binary artifacts
-/native/loxodrome/target/
+/native/loxo/target/
 
 # The NIF built from source (or downloaded) lands here at compile time.
 /priv/native/

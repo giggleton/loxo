@@ -13,8 +13,8 @@ rule set can grow without bloating this file.
 
 | Check | Reference file | Applies to |
 |---|---|---|
-| Module boundaries | `references/module-boundaries.md` | `lib/loxodrome/**/*.ex` |
-| OTP process hygiene | `references/otp-processes.md` | `lib/loxodrome/**/*.ex` |
+| Module boundaries | `references/module-boundaries.md` | `lib/loxo/**/*.ex` |
+| OTP process hygiene | `references/otp-processes.md` | `lib/loxo/**/*.ex` |
 | Test quality | `references/test-quality.md` | `test/**/*_test.exs`, `test/support/**` |
 | Suppressions & waivers | `references/suppressions.md` | `lib/**/*.ex`, `.credo.exs`, `mix.exs` |
 
@@ -53,7 +53,7 @@ not from this change" rather than mixing it into the findings.
 2. **Load the relevant rules.** Read the reference files for the checks that apply.
 
 3. **Read the code with its context.** For a module under review, also open the modules it
-   calls and the root module of its namespace (`lib/loxodrome/<namespace>.ex`). Most
+   calls and the root module of its namespace (`lib/loxo/<namespace>.ex`). Most
    judgments here depend on what the public API already offers: three lines of orchestration in
    a caller read very differently when the namespace exposes a single function that would do the
    whole thing. For a test file under review, also open the module under test and any

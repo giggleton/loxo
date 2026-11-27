@@ -1,4 +1,4 @@
-defmodule LoxodromeCredo.ChecksTest do
+defmodule LoxoCredo.ChecksTest do
   # The one file that loads the repo-local credo checks: requiring a source twice in one VM
   # redefines its module, and the warning fails the gate (`.credo/checks/README.md`).
   use Credo.Test.Case, async: true
@@ -9,7 +9,7 @@ defmodule LoxodromeCredo.ChecksTest do
     Code.require_file(path)
   end
 
-  alias LoxodromeCredo.Check.ZipMap
+  alias LoxoCredo.Check.ZipMap
 
   # Credo is a `runtime: false` dependency, so its services, which parse a source, start here.
   setup_all do

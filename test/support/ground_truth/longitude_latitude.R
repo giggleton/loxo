@@ -5,7 +5,7 @@
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/work -w /work \
 #     giggly-r:ggplot2-4.0.3-sf Rscript test/support/ground_truth/longitude_latitude.R
 #
-# Each system as loxodrome is given it, and sf's st_is_longlat() of it.
+# Each system as loxo is given it, and sf's st_is_longlat() of it.
 
 suppressMessages(library(sf))
 

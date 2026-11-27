@@ -2,7 +2,7 @@ defmodule Tack do
   @moduledoc false
 
   # Development tooling copied from Tack (github.com/srowley/tack, commit 9ae74d8, MIT), the
-  # harness Loxodrome's gate is built on, so that the gate needs no access to Tack's private
+  # harness Loxo's gate is built on, so that the gate needs no access to Tack's private
   # repository. The modules keep Tack's names and code, so a later fix in Tack can be compared and
   # copied across by hand:
   #
@@ -14,9 +14,9 @@ defmodule Tack do
   #   * `Tack.BoundaryDeclarations` — the scanner behind the boundary declarations test.
   #
   # `dev/` is compiled in the dev and test environments only (`elixirc_paths` in `mix.exs`) and
-  # is not in the Hex package, so none of this reaches a user of Loxodrome.
+  # is not in the Hex package, so none of this reaches a user of Loxo.
 
-  # Its own top-level boundary, outside `Loxodrome`: it may call Credo and Mix, and exports nothing,
+  # Its own top-level boundary, outside `Loxo`: it may call Credo and Mix, and exports nothing,
   # so no module of the library can call into it. The mix tasks are classified into it.
   use Boundary, deps: [Credo, Mix], exports: []
 end

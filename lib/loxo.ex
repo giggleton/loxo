@@ -1,4 +1,4 @@
-defmodule Loxodrome do
+defmodule Loxo do
   @moduledoc """
   Map projection for Elixir: points carried from one coordinate system to another, through the
   `proj4rs` crate in a precompiled native library, so nothing needs installing.
@@ -11,16 +11,16 @@ defmodule Loxodrome do
   projection's horizon, comes back as `nil`, and the others are projected all the same.
 
       iex> {:ok, [{x, y}, beyond]} =
-      ...>   Loxodrome.project([{-79.0, 35.5}, {120.0, 35.0}],
+      ...>   Loxo.project([{-79.0, 35.5}, {120.0, 35.0}],
       ...>     from: 4326,
       ...>     to: "+proj=ortho +lon_0=-80"
       ...>   )
       iex> {round(x), round(y), beyond}
       {90725, 3683168, nil}
 
-  A system loxodrome cannot read makes the whole call an error: an EPSG code with no system, a
+  A system loxo cannot read makes the whole call an error: an EPSG code with no system, a
   proj string it cannot read, or a datum shift that needs a grid file, as NAD27's (`4267`) does,
-  which loxodrome does not carry.
+  which loxo does not carry.
   """
 
   # The root boundary. It lists every outside library a sub-boundary does, since a sub-boundary
@@ -31,7 +31,7 @@ defmodule Loxodrome do
         if(Code.ensure_loaded?(Rustler), do: [{Rustler, :compile}], else: []),
     exports: []
 
-  alias Loxodrome.{CoordinateSystem, Error, Native}
+  alias Loxo.{CoordinateSystem, Error, Native}
 
   @typedoc "A point: a pair of numbers in a coordinate system's units, longitude first in degrees."
   @type point :: {number(), number()}
@@ -71,10 +71,10 @@ defmodule Loxodrome do
   The coordinate system `definition` names, an EPSG code or a proj string, read once, for
   `project/2` to take in its place: `{:ok, system}`, or `{:error, reason}`.
 
-      iex> {:ok, system} = Loxodrome.coordinate_system(3857)
+      iex> {:ok, system} = Loxo.coordinate_system(3857)
       iex> {system.definition, system.longitude_latitude}
       {3857, false}
-      iex> {:error, {kind, 4267, _detail}} = Loxodrome.coordinate_system(4267)
+      iex> {:error, {kind, 4267, _detail}} = Loxo.coordinate_system(4267)
       iex> kind
       :needs_datum_grid
   """
@@ -86,7 +86,7 @@ defmodule Loxodrome do
   def coordinate_system(definition) when is_binary(definition),
     do: read(definition, Native.coordinate_system_from_proj_string(definition))
 
-  @doc "As `coordinate_system/1`, raising `Loxodrome.Error` for a system it cannot read."
+  @doc "As `coordinate_system/1`, raising `Loxo.Error` for a system it cannot read."
   @spec coordinate_system!(pos_integer() | String.t()) :: CoordinateSystem.t()
   def coordinate_system!(definition) do
     case coordinate_system(definition) do
@@ -115,7 +115,7 @@ defmodule Loxodrome do
 
   #{NimbleOptions.docs(@project_options)}
 
-      iex> {:ok, [{x, y}]} = Loxodrome.project([{0, 0}], from: 4326, to: 3857)
+      iex> {:ok, [{x, y}]} = Loxo.project([{0, 0}], from: 4326, to: 3857)
       iex> {x, y}
       {0.0, 0.0}
 
@@ -134,7 +134,7 @@ defmodule Loxodrome do
     end
   end
 
-  @doc "As `project/2`, returning the projected points and raising `Loxodrome.Error` where it errs."
+  @doc "As `project/2`, returning the projected points and raising `Loxo.Error` where it errs."
   @spec project!([point()], keyword()) :: [{float(), float()} | nil]
   def project!(points, options) do
     case project(points, options) do
@@ -168,7 +168,7 @@ defmodule Loxodrome do
 
   def validate_system(other) do
     {:error,
-     "expected an EPSG code (a positive integer), a proj string or a Loxodrome.CoordinateSystem, " <>
+     "expected an EPSG code (a positive integer), a proj string or a Loxo.CoordinateSystem, " <>
        "got: #{inspect(other)}"}
   end
 end

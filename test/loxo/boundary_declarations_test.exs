@@ -1,4 +1,4 @@
-defmodule Loxodrome.BoundaryDeclarationsTest do
+defmodule Loxo.BoundaryDeclarationsTest do
   # Pins the architecture's weakening surface.
   #
   # Boundary declarations fail in one direction only. Too narrow fails loudly; too wide compiles in
@@ -14,7 +14,7 @@ defmodule Loxodrome.BoundaryDeclarationsTest do
   # this test failing is the prompt to make it deliberately.
   @sanctioned %{}
 
-  @umbrella "lib/loxodrome.ex"
+  @umbrella "lib/loxo.ex"
 
   # The compiled source a declaration can sit in: the library, and the gate's tooling copied from
   # Tack, which is compiled too and could weaken the compiler as quietly. Test support is read by
@@ -91,12 +91,12 @@ defmodule Loxodrome.BoundaryDeclarationsTest do
              "the intent, it is a decision for the user, made in this file."
   end
 
-  test "every implementation of Loxodrome's own protocols is classified into its protocol's boundary" do
+  test "every implementation of Loxo's own protocols is classified into its protocol's boundary" do
     # Boundary checks nothing a protocol implementation calls until the implementation is
     # classified, so an unclassified `defimpl` compiles clean with every call it makes unchecked.
-    # An implementation of a protocol from outside Loxodrome has no protocol boundary to be classified
+    # An implementation of a protocol from outside Loxo has no protocol boundary to be classified
     # into, and is left out.
-    {:ok, modules} = :application.get_key(:loxodrome, :modules)
+    {:ok, modules} = :application.get_key(:loxo, :modules)
 
     implementations =
       Enum.filter(modules, fn module ->
@@ -104,7 +104,7 @@ defmodule Loxodrome.BoundaryDeclarationsTest do
           module.__impl__(:protocol) in modules
       end)
 
-    # Loxodrome defines no protocol yet, so the list is empty. When the first one lands, assert that
+    # Loxo defines no protocol yet, so the list is empty. When the first one lands, assert that
     # it is not, so that a broken search cannot pass as every implementation classified.
 
     unclassified =

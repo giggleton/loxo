@@ -1,6 +1,6 @@
 # Module boundaries
 
-**Applies to:** `lib/loxodrome/**/*.ex`.
+**Applies to:** `lib/loxo/**/*.ex`.
 
 ## The rule
 
@@ -70,7 +70,7 @@ correct here and not findings. The line is IO and calls out.
 
 ### 5. A core module that is no longer pure — High
 
-In Loxodrome the library is a pure core of functions over fonts and strings, apart from the modules
+In Loxo the library is a pure core of functions over fonts and strings, apart from the modules
 `.credo.exs` excludes from `CorePurity` by name, each with its reason. Every boundary is strict
 (the `mix.exs` default), so Boundary forbids any library or domain a boundary's `deps:` does not
 name, and the `CorePurity` credo check, run over the rest of `lib/`, fails the gate on the

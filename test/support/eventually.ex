@@ -1,4 +1,4 @@
-defmodule LoxodromeTest.Eventually do
+defmodule LoxoTest.Eventually do
   @moduledoc """
   Waiting in a test for something asynchronous to become true — the one polling loop the suite uses.
 
@@ -6,9 +6,9 @@ defmodule LoxodromeTest.Eventually do
   until the condition holds and **fails the test when it never does**: there is no return value to
   forget to `assert` on, and no budget that runs out quietly into a pass.
 
-      import LoxodromeTest.Eventually
+      import LoxoTest.Eventually
 
-      eventually(fn -> Registry.lookup(Loxodrome.TestRegistry, key) == [] end)
+      eventually(fn -> Registry.lookup(Loxo.TestRegistry, key) == [] end)
 
       # The truthy value comes back, so a wait doubles as a fetch.
       pid = eventually(fn -> GenServer.whereis(name) end)
@@ -28,7 +28,7 @@ defmodule LoxodromeTest.Eventually do
   """
 
   # Test support, compiled only in the test environment: its own top-level boundary, named outside
-  # `Loxodrome` so that nothing in the library gains ExUnit.
+  # `Loxo` so that nothing in the library gains ExUnit.
   use Boundary, deps: [ExUnit]
 
   import ExUnit.Assertions, only: [flunk: 1]

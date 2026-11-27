@@ -1,5 +1,5 @@
 # cargo-about's configuration for THIRD_PARTY_NOTICES.md, the licence notices of every crate
-# compiled into Loxodrome's NIF. The command is in about.hbs's header. A crate under a licence not
+# compiled into Loxo's NIF. The command is in about.hbs's header. A crate under a licence not
 # accepted here fails the run: accepting a new one is a decision for the maintainer.
 accepted = [
     "Apache-2.0",

@@ -1,12 +1,12 @@
-# CLAUDE.md — loxodrome
+# CLAUDE.md — loxo
 
 Guidance for Claude Code (or any agent) working in this repo.
 
 ## What this is
 
-Loxodrome projects points between coordinate systems for Elixir, through `proj4rs` in a
+Loxo projects points between coordinate systems for Elixir, through `proj4rs` in a
 precompiled NIF, so nothing needs installing; datum shifts and centroids follow as needed. Giggly
-(`~/repos/giggly`), its first consumer, must match R's sf; loxodrome never depends on it, and its
+(`~/repos/giggly`), its first consumer, must match R's sf; loxo never depends on it, and its
 API speaks coordinates and coordinate systems, never plotting.
 
 ## Where the documentation lives
@@ -49,9 +49,9 @@ invariants. Add a line here when an area gets its rules file; nothing else about
   `.claude/rules/dependencies.md`; the `dependency-updates` skill.
 - **The documentation system** (what goes where, the ratchet) — `.claude/rules/docs.md`; the
   `docs-sync` skill.
-- **The public API** (`Loxodrome`, `Loxodrome.CoordinateSystem`, `Loxodrome.Error`) —
+- **The public API** (`Loxo`, `Loxo.CoordinateSystem`, `Loxo.Error`) —
   `.claude/rules/api.md`.
-- **The NIF** (`Loxodrome.Native`, the crate in `native/loxodrome`) — `.claude/rules/native.md`.
+- **The NIF** (`Loxo.Native`, the crate in `native/loxo`) — `.claude/rules/native.md`.
 
 ## Approach & architecture
 
@@ -60,7 +60,7 @@ invariants. Add a line here when an area gets its rules file; nothing else about
   forbidden reference is a compiler warning and therefore a gate failure under
   `--warnings-as-errors`. Every boundary is strict (the `mix.exs` default, pinned by
   `boundary_declarations_test.exs`), so a boundary's `deps:` is the whole of what it may call,
-  outside libraries included. `Loxodrome` is the root; every domain is its own boundary beneath it,
+  outside libraries included. `Loxo` is the root; every domain is its own boundary beneath it,
   carved when its first module lands, and its `deps:` is its contract. What boundary cannot see —
   the standard library — the `CorePurity` credo check covers over `lib/`: no clock, config,
   unseeded randomness, process or IO, an impure module excluded by name in `.credo.exs` with its
@@ -70,7 +70,7 @@ invariants. Add a line here when an area gets its rules file; nothing else about
   (`.claude/rules/dependencies.md`).
 - **Projection is computed in Rust, never in Elixir.** The NIF projects through proj4rs; the
   Elixir side validates options, batches points and names errors (`.claude/rules/native.md`).
-- **Expected values come from outside tools** — PROJ, R's sf — never from loxodrome's own output,
+- **Expected values come from outside tools** — PROJ, R's sf — never from loxo's own output,
   and never worked out by hand (design-log §5).
 - **The public API raises on misuse; everything beneath it is assertive.** Public functions
   validate their options with NimbleOptions. The functions beneath take already-validated data,
@@ -113,7 +113,7 @@ invariants. Add a line here when an area gets its rules file; nothing else about
   `fn descriptive_name -> body end` — never the `&`/`&1` shorthand (e.g. `& &1.id`, `&(&1 + 1)`).
   `&Mod.fun/arity` references are ok. Prefer descriptive argument names over positional `&1`.
 - **Zip and map in one pass:** `Enum.zip_with/2,3`, never `Enum.zip` piped or passed into
-  `Enum.map`. `LoxodromeCredo.Check.ZipMap` (`.credo/checks/`) fails the gate on it.
+  `Enum.map`. `LoxoCredo.Check.ZipMap` (`.credo/checks/`) fails the gate on it.
 - **Descriptive names; no abbreviations or single letters**, in Elixir and Rust alike. Spell names
   out: `position` not `pos`, `longitude` not `lon`, `value` not `v`. Never single-letter variables.
   Spell out domain terms in code too; acronyms are fine only in prose where defined (EPSG, CRS).
@@ -129,6 +129,6 @@ invariants. Add a line here when an area gets its rules file; nothing else about
 - **Claude never has access to the keys** — publishing to Hex (`mix hex.publish`), and anything
   else that needs a secret, is a step the user runs.
 - **A release goes in one order**: tag and push; CI builds and attaches every binary; then
-  `mix rustler_precompiled.download Loxodrome.Native --all --print` writes the checksum file; only then
+  `mix rustler_precompiled.download Loxo.Native --all --print` writes the checksum file; only then
   publish to Hex. Publishing before the checksum file is regenerated makes every user's download
   fail its check, and nothing but this order prevents it.

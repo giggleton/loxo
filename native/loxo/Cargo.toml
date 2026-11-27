@@ -1,5 +1,5 @@
 [package]
-name = "loxodrome"
+name = "loxo"
 version = "0.1.0"
 edition = "2024"
 # rustler 0.38 needs 1.91.
@@ -8,7 +8,7 @@ license = "MIT"
 publish = false
 
 [lib]
-name = "loxodrome"
+name = "loxo"
 path = "src/lib.rs"
 crate-type = ["cdylib"]
 

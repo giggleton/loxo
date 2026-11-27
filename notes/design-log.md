@@ -1,4 +1,4 @@
-# loxodrome — Design Notes
+# loxo — Design Notes
 
 The design overview, the decision log and an index of milestones. CLAUDE.md says what applies to
 every session; the area files under `.claude/rules/` give each area's invariants and the modules'
@@ -12,7 +12,7 @@ entry by name, never the whole file. The `docs-sync` skill routes changes here;
 Map projection for Elixir, with nothing to install: points carried between coordinate systems,
 named by EPSG code or proj string, through the `proj4rs` crate in a precompiled Rustler NIF. Then,
 each as a consumer needs it: the few datum shifts proj4rs lacks, and a polygon's centroid through
-the `geo` crate. Giggly, its first consumer, draws maps with it (`coord_sf`'s `crs:`); loxodrome
+the `geo` crate. Giggly, its first consumer, draws maps with it (`coord_sf`'s `crs:`); loxo
 never depends on Giggly. The plan it was started from is Giggly's maps plan,
 `~/.claude/plans/giggly-maps.md`, part 4.
 
@@ -26,8 +26,8 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
 
 ## 3. Module map
 
-`Loxodrome`, the API and root boundary, with its structs `Loxodrome.CoordinateSystem` and
-`Loxodrome.Error`; `Loxodrome.Native`, the NIF's stubs, not API. `mix boundary.spec` prints the graph.
+`Loxo`, the API and root boundary, with its structs `Loxo.CoordinateSystem` and
+`Loxo.Error`; `Loxo.Native`, the NIF's stubs, not API. `mix boundary.spec` prints the graph.
 
 ## 4. Key design decisions (the "why", so we don't relitigate)
 
@@ -43,13 +43,15 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
   d3-geo in an embedded JavaScript engine*, which treats the Earth as a sphere. *Rejected:
   Pythonx with pyproj*, which downloads Python on first use.
 
-- **The name is `loxodrome`, and it holds projection, EPSG lookup, the datum shift table and the
+- **The name is `loxo`, and it holds projection, EPSG lookup, the datum shift table and the
   centroid, each built when a consumer needs it, behind a seam others could use (Steve,
-  2026-11-26: "I like loxodrome nice one"; "You don't need to build it as a general geometry
-  package, but I do think it helps to think about it that way to the extent it helps you define a
-  good seam").** So its API speaks coordinates, coordinate systems and geometries, never plotting,
-  a core on plain coordinate lists. *Rejected: `proj4rs` as the name*, which undersells the shift
-  table and centroid; *`carto`*, a mapping company's brand. *Rejected: projection and EPSG lookup
+  2026-11-27: "I want to change the name of Loxodrome to just Loxo", before its first release,
+  `loxo` free on Hex; 2026-11-26: "You don't need to build it as a general geometry package, but
+  I do think it helps to think about it that way to the extent it helps you define a good
+  seam").** So its API speaks coordinates, coordinate systems and geometries, never plotting,
+  a core on plain coordinate lists. *Rejected: `loxodrome`*, its first name (2026-11-26),
+  shortened before anything was published. *Rejected: `proj4rs` as the name*, which undersells
+  the shift table and centroid; *`carto`*, a mapping company's brand. *Rejected: projection and EPSG lookup
   alone*, the shift table and centroid kept in Giggly.
 
 - **Its harness is Pica's, copied from Pica's cut-down copies, and it takes no mutation testing
@@ -62,10 +64,10 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
 - **Points go in as a list of `{x, y}` pairs and come back in order, a point that does not
   project `nil` in its place; only a system it cannot read makes the call an error (Steve,
   2026-11-26: "A").** `project(points, from:, to:)`, each system an EPSG code, a proj string or a
-  `Loxodrome.CoordinateSystem` read once by `coordinate_system/1`; `{:ok, points}` or `{:error,
+  `Loxo.CoordinateSystem` read once by `coordinate_system/1`; `{:ok, points}` or `{:error,
   {kind, definition, detail}}`, `kind` `:unknown_epsg_code`, `:needs_datum_grid` (NAD27's, until
   a shift table) or `:invalid_definition`; `project!/2` and `coordinate_system!/1` raise
-  `Loxodrome.Error`. A caller drawing a map projects whole columns with points past a
+  `Loxo.Error`. A caller drawing a map projects whole columns with points past a
   projection's edge, as R gives `NA`. The options are NimbleOptions', the root listing it (Steve
   approved the widening). The EPSG table's crate, `crs-definitions`, is CC0-1.0, which
   `about.toml` now accepts (Steve: "A"). *Rejected: stopping at the first point that does not
@@ -74,7 +76,7 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
   without the EPSG table.
 
 - **A coordinate system read once says whether it is longitude and latitude, a field of
-  `Loxodrome.CoordinateSystem` filled from proj4rs' `is_latlong()` as it is read (2026-11-26).**
+  `Loxo.CoordinateSystem` filled from proj4rs' `is_latlong()` as it is read (2026-11-26).**
   Giggly draws a map in a geographic system, NAD83's 4269 as WGS 84's 4326, with its graticule in
   degrees and its shape corrected by the cosine of its middle latitude, as sf's `st_is_longlat()`
   decides, so a caller reads the fact where it already holds the system; checked against
@@ -84,7 +86,7 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
 
 ## 5. Testing approach
 
-Expected values come from outside tools, never from loxodrome's own output: PROJ 9.8.1 through
+Expected values come from outside tools, never from loxo's own output: PROJ 9.8.1 through
 R's sf in Giggly's Docker image `giggly-r:ggplot2-4.0.3-sf`, each generator script with its
 Docker command in its header.
 

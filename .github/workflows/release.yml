@@ -1,7 +1,7 @@
 name: Release
 
 # Builds the NIF for every target `RustlerPrecompiled` downloads for (its ten defaults) and, on a
-# version tag, attaches each build to the GitHub release of that tag, where `Loxodrome.Native`'s
+# version tag, attaches each build to the GitHub release of that tag, where `Loxo.Native`'s
 # `base_url` looks for it. A push to main that touches the crate builds every target too, without
 # publishing, so a target that stops building is found before a release. Started from resvg_nif's
 # workflow; RELEASE.md gives the order a release goes in.
@@ -25,8 +25,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 2.15 loads on OTP 22 and later, so one build serves every OTP Loxodrome supports; the
-        # versions here must match `nif_versions` in lib/loxodrome/native.ex.
+        # 2.15 loads on OTP 22 and later, so one build serves every OTP Loxo supports; the
+        # versions here must match `nif_versions` in lib/loxo/native.ex.
         nif: ["2.15"]
         job:
           - { target: x86_64-apple-darwin, os: macos-15 }
@@ -61,12 +61,12 @@ jobs:
         id: build-crate
         uses: philss/rustler-precompiled-action@v1.1.5
         with:
-          project-name: loxodrome
+          project-name: loxo
           project-version: ${{ env.PROJECT_VERSION }}
           target: ${{ matrix.job.target }}
           nif-version: ${{ matrix.nif }}
           use-cross: ${{ matrix.job.use-cross }}
-          project-dir: "native/loxodrome"
+          project-dir: "native/loxo"
 
       - name: Keep the build as an artifact
         uses: actions/upload-artifact@v7

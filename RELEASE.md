@@ -1,6 +1,6 @@
-# Releasing Loxodrome
+# Releasing Loxo
 
-A release goes in one order, and nothing but this file enforces it. Loxodrome's users download a
+A release goes in one order, and nothing but this file enforces it. Loxo's users download a
 prebuilt NIF from the GitHub release of their version, checked against the checksum file in the
 Hex package, so the checksum file must be written from the published builds **before** the
 package is published. Publishing first makes every user's download fail its check.
@@ -22,14 +22,14 @@ Publishing to Hex needs the maintainer's Hex keys; it is never done by an agent.
    NIF for every target and attaches each build to the GitHub release named by the tag. Check that
    the release lists one archive per target before going on.
 
-4. **Write the checksum file** from the published builds. `LOXODROME_BUILD=1` builds the NIF locally
+4. **Write the checksum file** from the published builds. `LOXO_BUILD=1` builds the NIF locally
    while doing it, since the checksum file it writes does not exist yet:
 
    ```bash
-   LOXODROME_BUILD=1 mix rustler_precompiled.download Loxodrome.Native --all --print
+   LOXO_BUILD=1 mix rustler_precompiled.download Loxo.Native --all --print
    ```
 
-   It writes `checksum-Elixir.Loxodrome.Native.exs`. Commit it and push.
+   It writes `checksum-Elixir.Loxo.Native.exs`. Commit it and push.
 
 5. **Check the package**, then publish it:
 
@@ -38,7 +38,7 @@ Publishing to Hex needs the maintainer's Hex keys; it is never done by an agent.
    mix hex.publish
    ```
 
-   The unpacked package should hold `lib/`, the crate under `native/loxodrome/` (so `LOXODROME_BUILD=1`
+   The unpacked package should hold `lib/`, the crate under `native/loxo/` (so `LOXO_BUILD=1`
    can build from Hex), the checksum file and the licence notices.
 
 6. **Start the next version.** Set `@version` to the next `-dev` pre-release, such as

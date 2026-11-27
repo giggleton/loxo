@@ -1,4 +1,4 @@
-defmodule Loxodrome.CoordinateSystemTest do
+defmodule Loxo.CoordinateSystemTest do
   use ExUnit.Case, async: true
 
   # Golden: test/fixtures/longitude_latitude.exs, written by
@@ -12,7 +12,7 @@ defmodule Loxodrome.CoordinateSystemTest do
     test "a system read says whether it is longitude and latitude, as PROJ does" do
       misses =
         for {definition, expected} <- @systems,
-            {:ok, system} = Loxodrome.coordinate_system(definition),
+            {:ok, system} = Loxo.coordinate_system(definition),
             system.longitude_latitude != expected,
             do: {definition, system.longitude_latitude}
 

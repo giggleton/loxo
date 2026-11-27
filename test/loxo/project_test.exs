@@ -1,7 +1,7 @@
-defmodule Loxodrome.ProjectTest do
+defmodule Loxo.ProjectTest do
   use ExUnit.Case, async: true
 
-  alias Loxodrome.{CoordinateSystem, Error}
+  alias Loxo.{CoordinateSystem, Error}
 
   # Golden: test/fixtures/project.exs, written by test/support/ground_truth/project.R from PROJ
   # 9.8.1 through R's sf: each case a pair of systems, its points, and PROJ's projections of them,
@@ -23,7 +23,7 @@ defmodule Loxodrome.ProjectTest do
     test "each case's points are where PROJ puts them, a point PROJ cannot project nil" do
       misses =
         for %{name: name, from: from, to: to, points: points, projected: expected} <- @cases,
-            {:ok, projected} = Loxodrome.project(points, from: from, to: to),
+            {:ok, projected} = Loxo.project(points, from: from, to: to),
             tolerance =
               Map.get(@datum_departures, name, if(to == 4326, do: @degrees, else: @metres)),
             {point, got, want} <- Enum.zip([points, projected, expected]),
@@ -37,46 +37,46 @@ defmodule Loxodrome.ProjectTest do
       %{points: points, projected: expected} =
         Enum.find(@cases, fn case -> case.name == :orthographic end)
 
-      from = Loxodrome.coordinate_system!(4326)
-      to = Loxodrome.coordinate_system!("+proj=ortho +lon_0=-80")
+      from = Loxo.coordinate_system!(4326)
+      to = Loxo.coordinate_system!("+proj=ortho +lon_0=-80")
 
       assert %CoordinateSystem{definition: "+proj=ortho +lon_0=-80"} = to
-      assert {:ok, projected} = Loxodrome.project(points, from: from, to: to)
+      assert {:ok, projected} = Loxo.project(points, from: from, to: to)
 
       assert Enum.zip_with(projected, expected, fn got, want -> close?(got, want, @metres) end) ==
                [true, true]
 
-      assert Loxodrome.project!(points, from: 4326, to: to) == projected
+      assert Loxo.project!(points, from: 4326, to: to) == projected
     end
 
     # Past the length a batch moves to a dirty scheduler at, the projection is the same.
     test "a long batch is projected as a short one is" do
       point = {-79.0, 35.5}
-      [short] = Loxodrome.project!([point], from: 4326, to: 3857)
+      [short] = Loxo.project!([point], from: 4326, to: 3857)
 
       long =
         point
         |> List.duplicate(1_001)
-        |> Loxodrome.project!(from: 4326, to: 3857)
+        |> Loxo.project!(from: 4326, to: 3857)
 
       assert long == List.duplicate(short, 1_001)
     end
 
     test "a system it cannot read makes the call an error, naming the system" do
       assert {:error, {:unknown_epsg_code, 9999, _detail}} =
-               Loxodrome.project([{0, 0}], from: 4326, to: 9999)
+               Loxo.project([{0, 0}], from: 4326, to: 9999)
 
       assert {:error, {:unknown_epsg_code, 70_000, _detail}} =
-               Loxodrome.project([{0, 0}], from: 70_000, to: 4326)
+               Loxo.project([{0, 0}], from: 70_000, to: 4326)
 
       assert {:error, {:needs_datum_grid, 4267, _detail}} =
-               Loxodrome.project([{0, 0}], from: 4267, to: 4326)
+               Loxo.project([{0, 0}], from: 4267, to: 4326)
 
       assert {:error, {:invalid_definition, "+proj=nonsense", _detail}} =
-               Loxodrome.coordinate_system("+proj=nonsense")
+               Loxo.coordinate_system("+proj=nonsense")
 
       error =
-        assert_raise Error, fn -> Loxodrome.project!([{0, 0}], from: 4267, to: 4326) end
+        assert_raise Error, fn -> Loxo.project!([{0, 0}], from: 4267, to: 4326) end
 
       assert Exception.message(error) =~
                "4267: its datum shift needs a grid file, which is not available"
@@ -84,15 +84,15 @@ defmodule Loxodrome.ProjectTest do
 
     test "points that are not pairs of numbers, and systems of another kind, are refused" do
       assert_raise ArgumentError, ~r/a point is a pair of numbers/, fn ->
-        Loxodrome.project([{0, "0"}], from: 4326, to: 3857)
+        Loxo.project([{0, "0"}], from: 4326, to: 3857)
       end
 
       assert_raise NimbleOptions.ValidationError, ~r/expected an EPSG code/, fn ->
-        Loxodrome.project([{0, 0}], from: 0, to: 3857)
+        Loxo.project([{0, 0}], from: 0, to: 3857)
       end
 
       assert_raise NimbleOptions.ValidationError, ~r/required :to option not found/, fn ->
-        Loxodrome.project([{0, 0}], from: 4326)
+        Loxo.project([{0, 0}], from: 4326)
       end
     end
   end
@@ -105,10 +105,10 @@ defmodule Loxodrome.ProjectTest do
       an_atom = untyped(:wgs84)
 
       for call <- [
-            fn -> Loxodrome.project(not_a_list, from: 4326, to: 3857) end,
-            fn -> Loxodrome.project([{0, 0}], not_keywords) end,
-            fn -> Loxodrome.coordinate_system(zero) end,
-            fn -> Loxodrome.coordinate_system(an_atom) end
+            fn -> Loxo.project(not_a_list, from: 4326, to: 3857) end,
+            fn -> Loxo.project([{0, 0}], not_keywords) end,
+            fn -> Loxo.coordinate_system(zero) end,
+            fn -> Loxo.coordinate_system(an_atom) end
           ] do
         assert_raise FunctionClauseError, call
       end

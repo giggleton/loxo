@@ -1,4 +1,4 @@
-//! The NIF behind `Loxodrome.Native`.
+//! The NIF behind `Loxo.Native`.
 //!
 //! Every function here must return an error term for a point or a coordinate system it cannot
 //! handle rather than panic: Rustler turns a panic into a raise, but a panic on a caller's input
@@ -141,4 +141,4 @@ fn project_dirty(
     project_points(&from, &to, points)
 }
 
-rustler::init!("Elixir.Loxodrome.Native");
+rustler::init!("Elixir.Loxo.Native");
