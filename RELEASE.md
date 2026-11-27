@@ -9,7 +9,8 @@ Publishing to Hex needs the maintainer's Hex keys; it is never done by an agent.
 
 1. **Set the version.** In `mix.exs`, change `@version` from the `-dev` pre-release to the
    release, say `"0.1.0"`, and commit it. A `-dev` version always builds the NIF from source, so
-   this is the commit the builds are made from.
+   this is the commit the builds are made from. Run its gate as `LOXO_BUILD=1 mix quality`, as
+   CI does: at a release version the NIF is otherwise downloaded, and it is not built yet.
 
 2. **Tag and push.**
 

@@ -54,6 +54,9 @@ jobs:
       # The whole gate, from the one list in mix.exs (`quality_steps`) — so a step added there is
       # picked up here with no second list to keep in sync. `--check` drops only the formatting
       # *writes*: running them would make the trailing check steps check work they had just done.
-      # The crate is built from source, since the `-dev` version forces it.
+      # The crate is built from source (`LOXO_BUILD`), whatever the version: a release's commit is
+      # checked before its prebuilt NIFs and their checksum file exist.
       - name: Quality gate
+        env:
+          LOXO_BUILD: "1"
         run: mix quality --check
