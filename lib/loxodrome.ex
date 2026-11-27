@@ -72,8 +72,8 @@ defmodule Loxodrome do
   `project/2` to take in its place: `{:ok, system}`, or `{:error, reason}`.
 
       iex> {:ok, system} = Loxodrome.coordinate_system(3857)
-      iex> system.definition
-      3857
+      iex> {system.definition, system.longitude_latitude}
+      {3857, false}
       iex> {:error, {kind, 4267, _detail}} = Loxodrome.coordinate_system(4267)
       iex> kind
       :needs_datum_grid
@@ -95,8 +95,14 @@ defmodule Loxodrome do
     end
   end
 
-  defp read(definition, {:ok, resource}),
-    do: {:ok, %CoordinateSystem{definition: definition, resource: resource}}
+  defp read(definition, {:ok, resource}) do
+    {:ok,
+     %CoordinateSystem{
+       definition: definition,
+       longitude_latitude: Native.longitude_latitude(resource),
+       resource: resource
+     }}
+  end
 
   defp read(definition, {:error, {kind, detail}}), do: {:error, {kind, definition, detail}}
 

@@ -85,6 +85,12 @@ fn coordinate_system_from_proj_string(
     read(Proj::from_proj_string(&definition), Named::ByString)
 }
 
+/// Whether a coordinate system is longitude and latitude, its positions in degrees.
+#[rustler::nif]
+fn longitude_latitude(system: ResourceArc<CoordinateSystem>) -> bool {
+    system.projection.is_latlong()
+}
+
 /// One point carried from `from` to `to`, in degrees where a system is longitude and latitude, or
 /// `None` where it does not project, as a point beyond an orthographic projection's horizon does
 /// not, or projects to something not finite.

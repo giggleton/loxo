@@ -16,6 +16,9 @@ paths:
   `coordinate_system!/1` raise `Loxodrome.Error` with that reason (design-log §4, "Points go in as
   a list"). Misuse raises: points that are not pairs of numbers `ArgumentError`, options
   NimbleOptions' error.
+- **A `Loxodrome.CoordinateSystem` carries whether it is longitude and latitude
+  (`longitude_latitude`)**, read from proj4rs' `is_latlong()` when the system is read, checked
+  against sf's `st_is_longlat()` (design-log §4, "A coordinate system read once says").
 - **A point is `{x, y}`, longitude first, in degrees where its system is longitude and latitude**;
   integers are taken and floats returned. A system is an EPSG code, a proj string, or a
   `Loxodrome.CoordinateSystem` read once, accepted wherever a code or a string is.

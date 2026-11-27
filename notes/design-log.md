@@ -73,6 +73,15 @@ never depends on Giggly. The plan it was started from is Giggly's maps plan,
   options by hand*, against the convention, to avoid the widening. *Rejected: proj strings only*,
   without the EPSG table.
 
+- **A coordinate system read once says whether it is longitude and latitude, a field of
+  `Loxodrome.CoordinateSystem` filled from proj4rs' `is_latlong()` as it is read (2026-11-26).**
+  Giggly draws a map in a geographic system, NAD83's 4269 as WGS 84's 4326, with its graticule in
+  degrees and its shape corrected by the cosine of its middle latitude, as sf's `st_is_longlat()`
+  decides, so a caller reads the fact where it already holds the system; checked against
+  `st_is_longlat()` (`test/support/ground_truth/longitude_latitude.R`). *Rejected: a
+  `longitude_latitude?/1` function taking any system*, a second way to read one and a predicate
+  that must return an error for a system it cannot read.
+
 ## 5. Testing approach
 
 Expected values come from outside tools, never from loxodrome's own output: PROJ 9.8.1 through
@@ -84,6 +93,8 @@ Docker command in its header.
 One line per milestone, newest first: the date, the commit's subject as its title (so
 `git log --grep` finds it), and the §4 entries it settled. The commit message tells the story.
 
+- 2026-11-26 — Project points between coordinate systems by EPSG code or proj string, through
+  proj4rs (`ba137fd`); §4: "Points go in as a list"
 - 2026-11-26 — Start Loxodrome: a NIF skeleton built from source, Pica's harness, and the
   decisions so far (`d296007`); §4: every entry but "Points go in as a list"
 

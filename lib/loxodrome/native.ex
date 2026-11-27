@@ -54,6 +54,11 @@ defmodule Loxodrome.Native do
   def coordinate_system_from_proj_string(_definition), do: :erlang.nif_error(:nif_not_loaded)
 
   @doc false
+  # Whether a coordinate system read once is longitude and latitude, its positions in degrees.
+  @spec longitude_latitude(reference()) :: boolean()
+  def longitude_latitude(_system), do: :erlang.nif_error(:nif_not_loaded)
+
+  @doc false
   # Each point, a pair of floats, carried from one system to the other, `nil` where it does not
   # project; on the calling scheduler, for short batches.
   @spec project(reference(), reference(), [{float(), float()}]) :: [{float(), float()} | nil]
